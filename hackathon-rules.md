@@ -1,5 +1,6 @@
 # Hackathon rules for coding agents
 
+Historical event guidance, not current VoiceLayer setup or submission authorization.
 This file summarizes the event handbook published through the [San Francisco participant portal](https://sf.aitinkerers.org/hackathons/h_XWWQL5eKfJM/handbook), checked September 11, 2026. Choose your city on the [global event page](https://aitinkerers.org/hackathons/global/agents-everywhere), then consult its portal and handbook for registration requirements, the deadline, and any organizer updates. Your local organizer's current rules take precedence; do not infer additional eligibility restrictions.
 
 ## Build eligibility
@@ -27,7 +28,8 @@ Complete the submission by the deadline shown in your city's participant portal.
 
 ## Repository and demo preparation
 
-Use [SUBMISSION.md](SUBMISSION.md) as the team's fill-in checklist. It adds practical preparation guidance to the required deliverables:
+The [VoiceLayer submission record](SUBMISSION.md) preserves the team's event
+materials. The original preparation checklist was:
 
 1. Record what was inherited and what was created during the event. Do not fabricate timestamps or claim starter code as event work.
 2. Write a clean-clone quickstart with the credentials and processes actually needed.
@@ -36,4 +38,4 @@ Use [SUBMISSION.md](SUBMISSION.md) as the team's fill-in checklist. It adds prac
 5. Exclude credentials and sensitive data from the public repository, logs, screenshots, and video.
 6. Prepare the title, description, repository link, demo link, and social post for the team. Publishing or submitting is a separate action requiring the team's instruction.
 
-The four official judging criteria are in [hackathon-overview.md](hackathon-overview.md#judging-criteria); the same criteria appear in the [submission evidence checklist](SUBMISSION.md#evidence-for-the-judging-criteria).
+The four official judging criteria are in the [event overview](hackathon-overview.md#judging-criteria).

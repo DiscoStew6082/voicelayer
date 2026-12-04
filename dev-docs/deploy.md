@@ -1,30 +1,27 @@
 # Deploy
 
-`apps/web` is an ordinary Next.js app and deploys to Vercel or any Node host.
-
-## Requirements
-
-- Node.js 22+ (global `WebSocket`)
-- Environment variables provided through the platform's secret management — root `.env` is a local convention only
+`apps/web` builds as a Next.js app. Use the [supported Node version](../package.json)
+and the host's secret manager; root `.env` is a local convention.
 
 ## Health checks
 
-Liveness and readiness are different signals:
-
-- **Liveness** — the process and event loop are running
-- **Readiness** — the runtime reports its configured providers as available
-
-The app reports missing selected-provider or surface configuration when used, so a broken deploy fails loudly when exercised instead of serving as an agent that never answers.
+Liveness means the process is running. Provider readiness requires exercising
+the configured path; the presence of a key or a response from the follow-up
+session endpoint does not prove provider access. Offline verification does not
+test a deployment.
 
 ## Scaling
 
-Run **one app instance for this demo**. Proposal approval
-buttons use process-local inline handlers. Before scaling, implement shared
-persistent action bindings and reconstructible registered-component handlers.
+Keep this demo to one instance on loopback. The retained follow-up API rejects
+non-loopback hosts and requires same-origin requests for writes. Before any
+public exposure, add authenticated users, a deliberate trusted-origin
+allowlist, and authorization and spend limits on provider routes, including
+Realtime token issuance. Protect persisted approval and attempt metadata on
+disk; it is not task storage. Multi-instance operation has not been validated.
 
 ## Secrets
 
-Server-side only. Never log credentials, provider tokens, or raw payloads. Log
-startup status, status transitions, tool errors with
-idempotency ids, and event/turn ids for correlation — never message
-bodies or files.
+Keep long-lived credentials server-side. Never log credentials, tokens,
+provider error bodies, raw payloads, message bodies, or files. Use safe status
+transitions and correlation IDs for diagnostics. Do not assume all upstream
+errors are sanitized for public use.

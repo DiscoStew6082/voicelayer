@@ -1,6 +1,9 @@
 # A complete incident demo
 
-The point is to show work informed by its surroundings and a result visible where the interaction began. These are reference interactions to learn from. Build your own project and its core functionality during the event, and distinguish that work from inherited starter code. See [build eligibility](../SUBMISSION.md#build-eligibility).
+Historical starter rehearsal, not a runnable walkthrough for VoiceLayer. The
+workplace flow below describes the original template, not a mounted Ambiguous
+integration. For the current demo, see the [voice walkthrough](../apps/web/README.md#run-the-60-second-voice-demo).
+See [build eligibility](../hackathon-rules.md#build-eligibility) for the event record.
 
 ## Browser: ambient context and approved workplace actions
 
@@ -20,7 +23,10 @@ Expected: `incident_card`, `timeline`, `propose_followup`, `retrieve_followup`, 
 
 ### Add a persistent workplace record
 
-With Ambiguous AI configured, follow [the web app flow](../apps/web/README.md#try-the-flow): propose an exact task in your demo workspace, approve it with the page button, and open the returned record link if Ambiguous provides one. Refresh the page and retrieve the same ID.
+In the starter rehearsal, the operator proposed an exact task, approved it,
+and retrieved the same ID after refresh. In VoiceLayer the browser demo never
+writes a workplace record. See the [retained API boundary](../using-sponsor-tools.md#ambiguous-ai)
+for checks required before claiming a real write.
 
 ## Record a focused video
 
@@ -32,4 +38,4 @@ With Ambiguous AI configured, follow [the web app flow](../apps/web/README.md#tr
 
 State what is sample data, what changed locally, and what reached a real service. See [SUBMISSION.md](../SUBMISSION.md) for the event checklist.
 
-Before recording, use the [four-criterion evidence checklist](../SUBMISSION.md#evidence-for-the-judging-criteria). Show your original interaction, one verified outcome, appropriate user control, and a relevant failure or cancellation case. Sponsor usage should explain how the result became possible.
+For the event rehearsal, use the [four judging criteria](../hackathon-overview.md#judging-criteria). Show your original interaction, one verified outcome, appropriate user control, and a relevant failure or cancellation case. Sponsor usage should explain how the result became possible.

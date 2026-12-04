@@ -1,5 +1,9 @@
 # VoiceLayer submission package
 
+Historical record of the September 2026 submission, not current setup guidance
+or authorization to publish or submit again. See the [web guide](apps/web/README.md)
+for the current workflow.
+
 Atlanta portal: <https://atlanta.aitinkerers.org/hackathons/h_pS99rSfunCc>
 
 Submission deadline: **September 12, 2026 at 4:30 PM EDT**. Aim to submit by

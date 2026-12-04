@@ -1,104 +1,54 @@
 # VoiceLayer: accessible voice control inside your web app
 
-**OpenAI Realtime + CopilotKit React**
-
-VoiceLayer keeps the normal application visible while voice runs as another
-input method. The OpenAI Realtime agent receives live semantic page context and
-invokes the same application-owned actions exposed to CopilotKit. It can select
-records, scroll, fill fields, go back, and request a submission. Consequential
-actions pause for explicit confirmation. A compact transcript remains available
-for debugging and judging.
-
-The hackathon prototype uses fictional incidents and keeps submitted follow-ups
-in browser memory. It does not write to an external workplace provider, control
-other websites, or simulate operating-system pointer input.
+VoiceLayer keeps the app visible while voice navigates incidents, scrolls,
+fills fields, and requests submission. OpenAI Realtime and CopilotKit chat are
+separate sessions that reuse app-owned [semantic actions](src/lib/app-actions.ts)
+rather than simulating pointer input.
 
 ## Run locally
 
-Requirements:
-
-- Node.js 22 or newer
-- An OpenAI API key with Realtime API access
-- Microphone permission in the browser
-
-From the repository root:
-
-```bash
-npm ci
-```
-
-Create a root `.env` file:
-
-```dotenv
-MODEL_PROVIDER=openai
-OPENAI_API_KEY=your-key
-MODEL=gpt-5.6-sol
-```
-
-The server exchanges `OPENAI_API_KEY` for a short-lived Realtime client secret;
-the long-lived key is never sent to the browser. Optional settings are
+Follow the [root quickstart](../../README.md#get-started), then open
+<http://127.0.0.1:3100>. Turn on the floating microphone on the main page and
+allow browser access. The compatibility path `/voice` redirects to the main
+page. Voice needs an OpenAI key with Realtime access regardless of chat provider.
+The [token route](src/app/api/realtime-token/route.ts) exchanges the server-side
+key for a short-lived browser credential. Optional voice settings are
 `NEXT_PUBLIC_REALTIME_MODEL` and `NEXT_PUBLIC_REALTIME_VOICE`.
 
-Start the app:
-
-```bash
-npm run dev:web
-```
-
-Open <http://127.0.0.1:3100>.
+Use fictional data. Microphone audio goes to OpenAI over WebRTC, and the agent
+can send page context and tool results to OpenAI. Keep sensitive data out of
+the microphone, form, and recordings. The submitted demo records themselves
+stay in browser memory, disappear on refresh, and are not sent as workplace
+writes.
 
 ## Run the 60-second voice demo
 
-1. Turn on the floating voice control and allow microphone access.
-2. Say “Open the second incident.”
-3. Say “Fill the title with Check notification backlog.”
-4. Say “Fill the details with Confirm the queue is drained by 10:30.”
-5. Say “Send it.” The agent must pause for confirmation.
-6. Say “Confirm.” Verify the follow-up appears under “Submitted in this
-   session.”
-7. Expand the transcript to show the requests and semantic tool calls.
-
-Also try “show available incidents,” “open the details,” “show the timeline,”
-“scroll down,” “select the second one,” “go back,” and “cancel” at the
-confirmation step.
+1. Turn on voice control. Say “Show available incidents,” then “Select the
+   second one.” Verify the visible selection changes.
+2. Say “Fill the title with Check notification backlog” and “Fill the details
+   with Confirm the queue is drained by 10:30.”
+3. Say “Send it.” Review the title and details and check that no new follow-up
+   appears yet. An earlier utterance or the send request is not approval.
+4. Say “No, cancel” or click **Cancel**. Verify nothing was submitted. Ask to
+   send again, review, then say “Yes, confirm” or click **Approve**. Verify
+   the follow-up appears under **Submitted in this session**.
+5. Check the on-screen transcript and action feedback. The transcript is not
+   a complete log of everything that occurred.
 
 ## Architecture
 
-The normal CopilotKit agent and the Realtime voice agent remain separate model
-sessions, but they share the application-owned `AppActions` interface:
-
-1. The page owns selection, draft, scroll, navigation, and session submissions.
-2. `AppControl` publishes live state with `useAgentContext` and registers
-   CopilotKit frontend tools with `useFrontendTool`.
-3. `VoiceControl` creates a RealtimeAgent over WebRTC and wraps the same actions
-   as Realtime tools.
-4. The Realtime SDK approval lifecycle blocks `submit_followup` until the user
-   says “confirm” or presses Approve.
-
-No agent manipulates DOM coordinates. The semantic application methods are the
-enforcement and reuse boundary.
-
-## Key files
-
-| Responsibility | File |
-| --- | --- |
-| Visible workspace and application state | `src/app/page.tsx` |
-| Shared semantic action types | `src/lib/app-actions.ts` |
-| CopilotKit context and frontend tools | `src/components/app-control.tsx` |
-| Realtime voice session, tools, approval, transcript | `src/components/voice-control.tsx` |
-| Visible confirmation and session submissions | `src/components/demo-followups.tsx` |
-| Ephemeral Realtime credential route | `src/app/api/realtime-token/route.ts` |
-| Short voice-agent instructions | `../../packages/agent-core/src/prompt.ts` |
+The [page](src/app/page.tsx) owns the selected incident, draft, and local
+records. [AppControl](src/components/app-control.tsx) publishes context and
+frontend tools for CopilotKit. [VoiceControl](src/components/voice-control.tsx)
+uses the same app actions through Realtime tools. It accepts a new, explicit
+response while approval is pending; negative language takes precedence and
+ambiguous responses leave the approval pending. The voice tool rechecks the
+incident and exact draft against the current page before saving; stale
+selections or drafts are not submitted.
 
 ## Verify
 
-From the repository root:
-
-```bash
-npm run verify
-npm run build --workspace web
-```
-
-Automated checks do not exercise microphone hardware or a live Realtime
-session. Before recording, run the complete spoken workflow and cancellation
-path in the target browser.
+From the repository root, run `npm run verify` for typechecks and offline tests
+and `npm run build --workspace web` to build. Automated checks do not prove
+microphone operation or a live Realtime session. Before recording, exercise both
+cancellation and approval in the target browser.
