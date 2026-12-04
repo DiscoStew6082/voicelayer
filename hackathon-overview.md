@@ -1,6 +1,8 @@
 # Hackathon overview
 
-Read this before choosing a template or writing a project plan. Read [hackathon-rules.md](hackathon-rules.md) before deciding what to reuse or submit.
+Historical overview of the September 2026 event and starter kit. For current
+app guidance, start with the [VoiceLayer README](README.md). The
+[historical event rules](hackathon-rules.md) cover reuse and submission.
 
 ## Challenge
 
@@ -30,11 +32,14 @@ The published rubric, referenced from the [San Francisco participant portal](htt
 | Technical Execution & Integration | Tools, data, and the surface work together reliably. Show how a relevant error or cancellation is handled. |
 | Usefulness & Agentic Experience | A clear user benefits from meaningful actions, understandable feedback, and appropriate control. |
 
-The [submission checklist](SUBMISSION.md#evidence-for-the-judging-criteria) translates the same rubric into demo checks. Using more sponsors or adding more surfaces is not itself a scoring criterion.
+See the [submission record](SUBMISSION.md) for VoiceLayer's demo and event evidence. Using more sponsors or adding more surfaces is not itself a scoring criterion.
 
 ## Choose infrastructure, then make the project yours
 
-- [Web](apps/web/README.md): OpenAI + CopilotKit React + Ambiguous AI for page context and persistent workplace records. This is the app this checkout retains; the kit's Slack and React Native templates were removed as unused.
+- [Web](apps/web/README.md): VoiceLayer adapts the web starter. The original
+  starter's persistent-workplace rehearsal is [historical](dev-docs/demo-prompts.md);
+  the current app keeps follow-up records in browser memory. The Slack and
+  React Native templates were removed as unused.
 
 The incident app is a reference for wiring infrastructure. Change the user, problem, data, and interaction. Do not treat the sample scenario as the assigned challenge. Any technical stack is allowed by the handbook.
 

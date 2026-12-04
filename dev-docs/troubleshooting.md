@@ -1,67 +1,33 @@
 # Troubleshooting
 
-Ordered by how often each one wastes an afternoon. Every entry here has already
-cost somebody real time.
-
 ## OpenRouter-only setup asks for an OpenAI key
 
-Set `MODEL_PROVIDER=openrouter` and `OPENROUTER_API_KEY` in root `.env`, choose an
-available `MODEL` slug, and restart. The app reports missing selected
-chat-provider configuration when the agent is used. `/voice` separately needs OpenAI Realtime credentials. See
-[model switching](model-switching.md).
-
-## Verification versus configured startup
-
-`npm run verify` needs no `.env` or live credentials. The relevant app path
-reports missing selected-provider or surface configuration when used, without
-authenticating against remote services. A successful offline check does not prove live access.
+OpenRouter chat only needs its own key and an available model slug. In-app
+voice still needs OpenAI Realtime access. Check [provider selection](model-switching.md),
+restart after changing root `.env`, and check credentials in the intended account.
 
 ## It will not compile
 
-**`separate declarations of a private property '_debug'`** — two copies of
-`@ag-ui/client`. The root `package.json` pins it via `overrides`; check it still
-matches what the runtime declares:
-
-```bash
-npm ls @ag-ui/client     # every line should read the same version
-```
-
-**`TS1309: The current file is a CommonJS module`** — `"type": "module"` is
-missing from that package.json. The startup code uses top-level `await`.
+For a private `_debug` type mismatch, run `npm ls @ag-ui/client` and check the
+[dedupe rule](../AGENTS.md). For a module-mode error, check the failing
+workspace's manifest and runner rather than changing every package.
 
 ## The agent calls one tool and then gives up
 
-`maxSteps` defaults to **1** on `BuiltInAgent`. The kit sets 10 in
-`packages/agent-core/src/agent.ts`.
+Check the agent's step budget. The [shared factory](../packages/agent-core/src/agent.ts)
+sets `maxSteps: 10` so the agent can use tool results.
 
-## `AI SDK Warning: System messages in the prompt or messages fields…`
+## Verification versus live access
 
-Harmless and not yours. `BuiltInAgent`'s `prompt` option becomes a system message
-in the messages array, and the AI SDK warns about that pattern generically. It
-does not mean your prompt is being injected.
-
-## `npm install` fails with "Cannot read properties of null (reading 'edgesOut')"
-
-You added **vitest**. `@copilotkit/channels` declares `vitest: ^4.0.0` as a peer
-dependency, and npm's dependency resolver crashes trying to reconcile that with
-vitest as a direct dependency — at the root _or_ in a workspace, and from a
-completely clean `node_modules`. The error names nothing useful.
-
-That is why this kit tests with **`node:test`**, Node's built-in runner: no
-install, no peer conflict, and `mock.fn()` covers what `vi.fn()` was doing.
-
-```bash
-npm test          # node --import tsx --test 'src/**/*.test.tsx'
-```
-
-If you genuinely need vitest, `--legacy-peer-deps` gets you past it — put it in
-`.npmrc` so it applies to every install, not just the one you remember.
-
-## Still stuck
-
-- `npm run verify` — workspace typechecks and offline tests
-- The canonical, never-stale setup workflow: <https://copilotkit.ai/channels-guide.md>
+`npm run verify` runs typechecks and the configured Node test suites without
+provider credentials. Diagnose dependency errors from the actual tree;
+don't disable peer-dependency checks as a blanket fix. For voice, use the
+[manual approval and cancel flow](../apps/web/README.md#run-the-60-second-voice-demo)
+in the target browser.
 
 ## A web follow-up does not appear after refresh
 
-Only approved Ambiguous records should survive refresh. First confirm `AMBIGUOUS_API_KEY` is set, restart `npm run dev:web`, prepare a proposal, and click **Approve & save to Ambiguous** on the page. Then refresh and use the returned record ID or **Refresh from Ambiguous**. If the provider returns no retrievable record, the persistence check has not passed. See [the web app](../apps/web/README.md#try-the-flow).
+This is expected for the main page's session-only demo. For a real write via
+the separate Ambiguous API, verify the workspace and permissions, then read
+back the same returned record ID. An approved draft alone is not proof of a
+write. See the [Ambiguous boundary](../using-sponsor-tools.md#ambiguous-ai).
