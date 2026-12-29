@@ -7,7 +7,7 @@ import {
   tool,
   type RealtimeItem,
 } from "@openai/agents/realtime";
-import { ACCESSIBILITY_VOICE_PROMPT } from "agent-core/shared";
+import { ACCESSIBILITY_VOICE_PROMPT } from "@voicelayer/agent-core/shared";
 import { z } from "zod";
 import type { AppActions, FollowupDraft } from "@/lib/app-actions";
 import { REALTIME_MODEL } from "@/lib/realtime-config";

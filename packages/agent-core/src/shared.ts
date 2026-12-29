@@ -1,7 +1,7 @@
 /**
- * The browser-safe surface of agent-core.
+ * The browser-safe surface of @voicelayer/agent-core.
  *
- * `agent-core` (the root export) pulls in @copilotkit/runtime, which pulls in
+ * `@voicelayer/agent-core` (the root export) pulls in @copilotkit/runtime, which pulls in
  * Express and Node's `fs`. A client component that imports the root barrel drags
  * all of that into the browser bundle and the build fails with
  * "Module not found: Can't resolve 'fs'".
