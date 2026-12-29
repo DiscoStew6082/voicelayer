@@ -5,7 +5,7 @@
  * EXA_API_KEY. This route keeps the key server-side and exposes the same
  * `searchWeb` capability the Slack and web surfaces use.
  */
-import { searchWeb } from "agent-core";
+import { searchWeb } from "@voicelayer/agent-core";
 
 export async function POST(request: Request) {
   const body = (await request.json()) as { query?: unknown; results?: unknown };
